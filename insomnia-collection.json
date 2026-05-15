@@ -1,0 +1,198 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-05-15T00:00:00.000Z",
+  "__export_source": "codex:coffee-shop-api",
+  "resources": [
+    {
+      "_id": "wrk_coffee_shop",
+      "_type": "workspace",
+      "name": "Coffee Shop API",
+      "description": "Collection para consumir localmente a Coffee Shop API."
+    },
+    {
+      "_id": "env_coffee_shop_local",
+      "_type": "environment",
+      "parentId": "wrk_coffee_shop",
+      "name": "Local",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "product_id": "b3f6e6c7-1f5a-4b4f-8c0b-6c886d68510f"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "product_id"
+        ]
+      },
+      "color": "#2c7be5",
+      "isPrivate": false,
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_products",
+      "_type": "request_group",
+      "parentId": "wrk_coffee_shop",
+      "name": "Products",
+      "description": "Rotas para cadastro, consulta e atualização de produtos.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 100
+    },
+    {
+      "_id": "fld_purchases",
+      "_type": "request_group",
+      "parentId": "wrk_coffee_shop",
+      "name": "Purchases",
+      "description": "Rotas para criação de compras.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 200
+    },
+    {
+      "_id": "fld_observability",
+      "_type": "request_group",
+      "parentId": "wrk_coffee_shop",
+      "name": "Observability",
+      "description": "Rotas de Actuator e documentação OpenAPI.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 300
+    },
+    {
+      "_id": "req_create_product",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Create product",
+      "description": "Cria um produto com status inicial INACTIVATED.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/products",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Cappuccino\",\n  \"price\": 12.5,\n  \"quantity\": 20\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_list_products",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "List products",
+      "description": "Lista todos os produtos. Use os query params opcionais para filtrar por status ou nome.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products",
+      "body": {},
+      "parameters": [
+        {
+          "name": "status",
+          "value": "ACTIVE",
+          "disabled": true,
+          "description": "Valores aceitos: ACTIVE ou INACTIVATED."
+        },
+        {
+          "name": "name",
+          "value": "Cappuccino",
+          "disabled": true,
+          "description": "Nome do produto para filtro."
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 200
+    },
+    {
+      "_id": "req_get_product_by_id",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Get product by id",
+      "description": "Busca um produto pelo UUID.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/products/{{ _.product_id }}",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 300
+    },
+    {
+      "_id": "req_patch_product",
+      "_type": "request",
+      "parentId": "fld_products",
+      "name": "Update product partially",
+      "description": "Atualiza preço, status e quantidade de um produto.",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/products/{{ _.product_id }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"price\": 13.9,\n  \"status\": \"ACTIVE\",\n  \"quantity\": 30\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 400
+    },
+    {
+      "_id": "req_create_purchase",
+      "_type": "request",
+      "parentId": "fld_purchases",
+      "name": "Create purchase",
+      "description": "Registra uma compra para um funcionário usando um ou mais produtos.",
+      "method": "POST",
+      "url": "{{ _.base_url }}/purchases",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"employeeName\": \"Maria\",\n  \"details\": [\n    {\n      \"productId\": \"{{ _.product_id }}\",\n      \"quantity\": 2\n    }\n  ]\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_actuator",
+      "_type": "request",
+      "parentId": "fld_observability",
+      "name": "Actuator",
+      "description": "Lista endpoints de observabilidade expostos pelo Spring Actuator.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/actuator",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_openapi_json",
+      "_type": "request",
+      "parentId": "fld_observability",
+      "name": "OpenAPI JSON",
+      "description": "Obtém o contrato OpenAPI gerado pela aplicação.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/v3/api-docs",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 200
+    }
+  ]
+}
