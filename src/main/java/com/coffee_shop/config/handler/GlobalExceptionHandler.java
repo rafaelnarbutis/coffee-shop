@@ -1,5 +1,6 @@
 package com.coffee_shop.config.handler;
 
+import com.coffee_shop.domain.exception.InactiveProductsException;
 import com.coffee_shop.domain.exception.InsufficientStockException;
 import com.coffee_shop.domain.exception.ProductAlreadyExistsException;
 import com.coffee_shop.domain.exception.ProductNotFoundException;
@@ -23,6 +24,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             ProductNotFoundException.class,
             InsufficientStockException.class,
+            InactiveProductsException.class,
             RuntimeException.class
     })
     public ResponseEntity<ErrorResponse> handleRuntimeException (
